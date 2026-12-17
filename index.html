@@ -407,7 +407,7 @@ textarea{resize:vertical;min-height:120px}input[type=email]:focus,input[type=url
   <div id="adash" hidden><div class="card"><div class="rh"><h3 id="acnt">0 requests</h3><button class="btn o" id="alogout">Sign out</button></div><p class="note" id="amsg2" aria-live="polite"></p></div><div id="alist" style="margin-top:1rem"></div><div class="card" style="margin-top:1rem"><div class="rh"><h3 id="adn">0 donations</h3><b id="adt">$0</b></div><ul id="adl"></ul><p class="note">Entries are recorded when a visitor presses Donate. Check your payment account to confirm the money arrived.</p></div></div>
 </section>
 </main>
-<footer><div class="ft"><div><b>Resolve</b><br>Website renovation by a real person.</div><div><a href="#home">Home</a><a href="#tiers">Tiers</a><a href="#why">Why us</a><a href="#background">About</a><a href="#donate">Donate</a></div><div>© 2026 Resolve</div></div></footer>
+<footer><div class="ft"><div><b>Resolve</b><br>Website renovation by a real person.</div><div><a href="#home">Home</a><a href="#tiers">Tiers</a><a href="#why">Why us</a><a href="#background">About</a><a href="#donate">Donate</a><a href="#admin">Admin</a></div><div>© 2026 Resolve</div></div></footer>
 </div>
 
 <script>
@@ -743,7 +743,7 @@ $("#tgo").onclick=track;
 try{const k=JSON.parse(localStorage.getItem("resolve-codes")||"[]");if(k[0])$("#tc").value=fmtCode(k[0])}catch(_){}
 
 /* admin: password gate (salted PBKDF2 hash only, 10 tries) plus owner-only database rules */
-const ADM={s:"4312720768e4b8ad8642994d4b35311a",h:"d0cb25b226c123ea750470102c68a170cb69cc56a7e5387cf6b94727df8fc48e",it:200000},LOCK_HOURS=24,AK="resolve-adm";
+const ADM={s:"8743ccc4b2e1438b0d350994e70aa0d5",h:"fc68dc2d84b039449e736c18ac956b6bdd67fa768fcd30516adbfbd378061663",it:200000},LOCK_HOURS=24,AK="resolve-adm";
 const aGet=()=>{try{return JSON.parse(localStorage.getItem(AK)||"{}")}catch(e){return{}}},aSet=o=>{try{localStorage.setItem(AK,JSON.stringify(o))}catch(e){}};
 let aOK=false,aTimer,reqs=[],decs={},subbed=false;
 const hexB=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))),bHex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
