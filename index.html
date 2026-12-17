@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Resolve · Website renovation</title>
+<meta name="robots" content="noindex">
 <meta name="claude:search" content="Persuasive site for a high school student running a website renovation studio, in white, blue and yellow. Tabs: Home, Tiers, Why us, About, Donate. Five tiers (Standard, Silver, Gold, Platinum, Scratch) in a drag-and-fling carousel with pixel-art icons, seven selectable add-ons (All Device, Log Page, Analytics Page, Built-in Contact, Accounts, SB Protection, Pay Feature) with animated icons, and a final price and time estimate with tax. About page has the personal story and an animated $3,000 goal progress bar that glows, shakes and sprinkles pixels. Before and after slider, AI versus human checklist, donation page with filtered log.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
@@ -242,6 +243,10 @@ textarea{resize:vertical;min-height:120px}input[type=email]:focus,input[type=url
 .rc{border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-bottom:1rem;background:var(--card)}.rc pre{white-space:pre-wrap;font:inherit;background:var(--tint);padding:.8rem 1rem;border-radius:12px;margin:.6rem 0}
 .rh{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.rh h3{margin:0}.rac{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.rac input[type=number]{width:110px;margin:0}.rac input[type=text]{margin:0}
 #tres .btn{margin-top:.6rem}@media (max-width:700px){.fg{grid-template-columns:1fr}}
+.chat{display:flex;flex-direction:column;gap:.5rem;max-height:300px;overflow:auto;padding:.8rem;background:var(--tint);border-radius:14px;margin:.8rem 0}
+.bub{max-width:82%;padding:.55rem .9rem;border-radius:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.bub small{display:block;font-size:.72rem;opacity:.75;margin-bottom:.15rem}
+.bub.me{align-self:flex-end;background:var(--b);color:var(--bi);border-bottom-right-radius:4px}.bub.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+#adl{list-style:none;margin:0;padding:0;max-height:360px;overflow:auto}#adl li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -330,8 +335,9 @@ textarea{resize:vertical;min-height:120px}input[type=email]:focus,input[type=url
     <label for="ru">Your current website (if you have one)</label><input id="ru" type="url" maxlength="200" placeholder="https://" autocomplete="url">
     <label for="rt">What would you like done? A brief summary</label><textarea id="rt" maxlength="1000" rows="5" placeholder="Tell me about your business and what you’d like changed."></textarea>
     <button class="btn y big" id="rsend" style="margin-top:.6rem">Send request</button><p id="rmsg" aria-live="polite" style="margin-top:1rem"></p></div>
-  <div class="card it" id="trk"><h2>Check a request</h2><p class="note" style="margin-top:0">Enter the code you received when you sent your request.</p>
+  <div class="card it" id="trk"><h2>Check a request</h2><p class="note" style="margin-top:0">Enter the code you received when you sent your request. You can also message me about it.</p>
     <div class="trow"><input id="tc" type="text" maxlength="12" placeholder="XXXXX-XXXXX" autocomplete="off"><button class="btn o" id="tgo">Check</button></div><div id="tres" aria-live="polite" style="margin-top:1rem"></div></div>
+  <div class="card it" id="thr" hidden><h2>Messages</h2><p class="note" id="thc" style="margin-top:0"></p><div class="chat" id="tmsgs"></div><div class="trow"><input id="tm" type="text" maxlength="500" placeholder="Write a message about your request" autocomplete="off"><button class="btn y" id="tsend">Send</button></div><p id="tmm" aria-live="polite" style="margin-top:.6rem"></p></div>
 </section>
 
 <section class="panel" id="why" role="tabpanel" aria-labelledby="t-why" hidden>
@@ -396,13 +402,12 @@ textarea{resize:vertical;min-height:120px}input[type=email]:focus,input[type=url
   <div class="it"><span class="eyebrow">Private</span><h2>Admin</h2></div>
   <div class="card it" id="ablock" hidden><h3>Owner only</h3><p>This area is only available to the site owner while signed in to Claude.</p></div>
   <div class="card it" id="alogin" style="max-width:480px"><h3>Sign in</h3>
-    <label for="au">Username</label><input id="au" type="text" autocomplete="username" autocapitalize="none" spellcheck="false">
     <label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password">
     <button class="btn y" id="ago">Sign in</button><p id="amsg" aria-live="polite" style="margin-top:1rem"></p><p class="note">You get 10 attempts. After that, sign-in is locked on this device.</p></div>
-  <div id="adash" hidden><div class="card"><div class="rh"><h3 id="acnt">0 requests</h3><button class="btn o" id="alogout">Sign out</button></div><p class="note" id="amsg2" aria-live="polite"></p></div><div id="alist" style="margin-top:1rem"></div></div>
+  <div id="adash" hidden><div class="card"><div class="rh"><h3 id="acnt">0 requests</h3><button class="btn o" id="alogout">Sign out</button></div><p class="note" id="amsg2" aria-live="polite"></p></div><div id="alist" style="margin-top:1rem"></div><div class="card" style="margin-top:1rem"><div class="rh"><h3 id="adn">0 donations</h3><b id="adt">$0</b></div><ul id="adl"></ul><p class="note">Entries are recorded when a visitor presses Donate. Check your payment account to confirm the money arrived.</p></div></div>
 </section>
 </main>
-<footer><div class="ft"><div><b>Resolve</b><br>Website renovation by a real person.</div><div><a href="#home">Home</a><a href="#tiers">Tiers</a><a href="#why">Why us</a><a href="#background">About</a><a href="#donate">Donate</a><a href="#admin">Admin</a></div><div>© 2026 Resolve</div></div></footer>
+<footer><div class="ft"><div><b>Resolve</b><br>Website renovation by a real person.</div><div><a href="#home">Home</a><a href="#tiers">Tiers</a><a href="#why">Why us</a><a href="#background">About</a><a href="#donate">Donate</a></div><div>© 2026 Resolve</div></div></footer>
 </div>
 
 <script>
@@ -719,13 +724,13 @@ async function sendReq(){const n=$("#rn").value.trim(),e=$("#re").value.trim(),u
  $("#rsend").disabled=true;
  try{const u=await claude.use("user"),uid=await u.id(),ref=DB.collection("requests").doc(uid),sn=await ref.get(),cur=sn.exists?sn.data():{};if(Object.keys(cur).length>=20){$("#rsend").disabled=false;return say(m,"You’ve reached the limit of 20 requests.")}cur[code]=doc;await ref.set(cur);try{const k=JSON.parse(localStorage.getItem("resolve-codes")||"[]");k.unshift(code);localStorage.setItem("resolve-codes",JSON.stringify(k.slice(0,5)))}catch(_){}
   const b=$("#rmsg");b.textContent="";const s=document.createElement("strong");s.textContent="Request sent! Your code is "+fmtCode(code)+". ";b.append(s,"Save it. You don’t pay anything until I accept your request. Use “Check a request” below to see when it’s accepted.");
-  $("#tc").value=fmtCode(code);["#rn","#re","#ru","#rt"].forEach(i=>$(i).value="")}
+  $("#tc").value=fmtCode(code);openThread(code);["#rn","#re","#ru","#rt"].forEach(i=>$(i).value="")}
  catch(err){say(m,"Couldn’t send your request. Please try again.")}
  $("#rsend").disabled=false}
 $("#rsend").onclick=sendReq;
 async function track(){const c=($("#tc").value||"").toUpperCase().replace(/[^A-Z0-9]/g,""),r=$("#tres");r.textContent="";
  if(c.length!==10){r.textContent="Enter the 10-character code you were given.";return}
- if(!DB){r.textContent="Status checking isn’t available on this device.";return}
+ if(!DB){r.textContent="Status checking isn’t available on this device.";return}openThread(c);
  try{const s=await DB.collection("decisions").doc(c).get(),d=s.exists?s.data():null,p=document.createElement("span");p.className="pill";
   if(!d){p.textContent="Waiting for review";r.append(p," I haven’t decided on this one yet. Please check back soon.");return}
   const st=String(d.status);p.className="pill "+(st==="accepted"||st==="paid"?"ok":st==="declined"?"no":"");p.textContent=st==="accepted"?"Accepted":st==="paid"?"Paid":st==="declined"?"Declined":"Pending";r.append(p);
@@ -738,11 +743,11 @@ $("#tgo").onclick=track;
 try{const k=JSON.parse(localStorage.getItem("resolve-codes")||"[]");if(k[0])$("#tc").value=fmtCode(k[0])}catch(_){}
 
 /* admin: password gate (salted PBKDF2 hash only, 10 tries) plus owner-only database rules */
-const ADM={s:"890c422d5a5a8120131f37e4533e1993",h:"fcb1803f6b6f63c5ce79920def47e161384e991d11fc92229be2ddd626bb8bf4",it:200000},LOCK_HOURS=24,AK="resolve-adm";
+const ADM={s:"4312720768e4b8ad8642994d4b35311a",h:"d0cb25b226c123ea750470102c68a170cb69cc56a7e5387cf6b94727df8fc48e",it:200000},LOCK_HOURS=24,AK="resolve-adm";
 const aGet=()=>{try{return JSON.parse(localStorage.getItem(AK)||"{}")}catch(e){return{}}},aSet=o=>{try{localStorage.setItem(AK,JSON.stringify(o))}catch(e){}};
 let aOK=false,aTimer,reqs=[],decs={},subbed=false;
 const hexB=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16))),bHex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join("");
-async function derive(u,p){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(u+"\u0000"+p),"PBKDF2",false,["deriveBits"]);return bHex(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:hexB(ADM.s),iterations:ADM.it},k,256)))}
+async function derive(p){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);return bHex(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:hexB(ADM.s),iterations:ADM.it},k,256)))}
 const teq=(a,b)=>{if(a.length!==b.length)return false;let r=0;for(let i=0;i<a.length;i++)r|=a.charCodeAt(i)^b.charCodeAt(i);return r===0};
 async function adminEnter(){$("#adash").hidden=true;let owner=false;
  try{if(window.claude&&claude.use){const u=await claude.use("user");owner=!!(u&&await u.isOwner())}}catch(e){}
@@ -753,19 +758,20 @@ function bump(){clearTimeout(aTimer);aTimer=setTimeout(()=>{adminOut();$("#amsg"
 $("#ago").onclick=async()=>{const st=aGet(),now=Date.now(),m=$("#amsg");
  if(st.lock&&now<st.lock){m.textContent="Too many attempts. Admin is locked on this device.";return}
  if(st.lock&&now>=st.lock){st.lock=0;st.n=0}
- const u=$("#au").value.trim(),p=$("#ap").value;if(!u||!p){m.textContent="Enter your username and password.";return}
+ const p=$("#ap").value;if(!p){m.textContent="Enter the admin password.";return}
  $("#ago").disabled=true;await new Promise(r=>setTimeout(r,Math.min(4000,(st.n||0)*500)));
- let ok=false;try{if(window.crypto&&crypto.subtle)ok=teq(await derive(u,p),ADM.h)}catch(e){}
+ let ok=false;try{if(window.crypto&&crypto.subtle)ok=teq(await derive(p),ADM.h)}catch(e){}
  if(ok){aSet({n:0,lock:0});aOK=true;m.textContent="";$("#ap").value="";$("#alogin").hidden=true;$("#adash").hidden=false;bump();adminSub();adminRender()}
- else{st.n=(st.n||0)+1;if(st.n>=10)st.lock=now+LOCK_HOURS*36e5;aSet(st);const left=10-st.n;m.textContent=left>0?"Incorrect username or password. "+left+" attempt"+(left===1?"":"s")+" left.":"Too many attempts. Admin is locked on this device."}
+ else{st.n=(st.n||0)+1;if(st.n>=10)st.lock=now+LOCK_HOURS*36e5;aSet(st);const left=10-st.n;m.textContent=left>0?"Incorrect password. "+left+" attempt"+(left===1?"":"s")+" left.":"Too many attempts. Admin is locked on this device."}
  $("#ago").disabled=false};
 $("#alogout").onclick=()=>{adminOut();$("#amsg").textContent="Signed out."};
 function adminSub(){if(!DB||subbed)return;subbed=true;
- DB.collection("requests").limit(200).onSnapshot(s=>{reqs=[];s.docs.forEach(d=>Object.values(d.data()||{}).forEach(v=>{if(v&&typeof v==="object"&&v.code)reqs.push(v)}));reqs.sort((a,b)=>b.ts-a.ts);adminRender()},()=>{$("#amsg2").textContent="Couldn’t load requests. Make sure you’re signed in as the owner."});
+ DB.collection("donations").orderBy("ts","desc").limit(500).onSnapshot(s=>{dons=s.docs.map(d=>d.data()).filter(x=>x&&isFinite(x.amt));donRender()},()=>{});
+ DB.collection("requests").limit(200).onSnapshot(s=>{reqs=[];s.docs.forEach(d=>Object.values(d.data()||{}).forEach(v=>{if(v&&typeof v==="object"&&v.code)reqs.push(v)}));reqs.sort((a,b)=>b.ts-a.ts);reqs.slice(0,30).forEach(r=>chatSub(r.code));adminRender()},()=>{$("#amsg2").textContent="Couldn’t load requests. Make sure you’re signed in as the owner."});
  DB.collection("decisions").limit(500).onSnapshot(s=>{decs={};s.docs.forEach(d=>{const x=d.data();if(x&&x.code)decs[x.code]=x});adminRender()},()=>{})}
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const setDec=(code,status,amount,note)=>DB.collection("decisions").doc(code).set({code,status,amount,note:String(note||"").slice(0,300),ts:Date.now()}).catch(()=>{$("#amsg2").textContent="Couldn’t save. Make sure you’re signed in as the owner."});
-function adminRender(){if(!aOK)return;const L=$("#alist"),ae=document.activeElement;if(L.contains(ae)&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"))return;
+function adminRender(){if(!aOK)return;donRender();const L=$("#alist"),ae=document.activeElement;if(L.contains(ae)&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"))return;
  L.textContent="";$("#acnt").textContent=reqs.length+" request"+(reqs.length===1?"":"s");$("#amsg2").textContent="";
  if(!reqs.length){L.append(el("p",null,"No requests yet."));return}
  reqs.forEach(r=>{const d=decs[r.code]||{};if(d.status==="archived")return;const st=d.status||"pending",c=el("div","rc"),h=el("div","rh");
@@ -783,8 +789,32 @@ function adminRender(){if(!aOK)return;const L=$("#alist"),ae=document.activeElem
    bt("Accept","y",()=>{const a=val2();if(!a){$("#amsg2").textContent="Enter an amount from $1 to $100,000.";return}setDec(r.code,"accepted",a,note.value)}),
    bt("Decline","o",()=>setDec(r.code,"declined",0,note.value)),
    bt("Mark paid","o",()=>{const a=val2();if(a)setDec(r.code,"paid",a,note.value)}));
-  act.append(bt("Archive","o",()=>setDec(r.code,"archived",d.amount||0,note.value)));c.append(act);L.append(c)})}
+  act.append(bt("Archive","o",()=>setDec(r.code,"archived",d.amount||0,note.value)));const cm=chatMsgs[r.code]||[];if(cm.length&&cm[cm.length-1].from==="c")h.append(el("span","pill no","Reply needed"));
+  act.append(bt("Messages ("+cm.length+")","o",()=>{if(openChats.has(r.code))openChats.delete(r.code);else{openChats.add(r.code);chatSub(r.code)}cw.hidden=!openChats.has(r.code);if(!cw.hidden)chatPaint(r.code)}));
+  const cw=el("div");cw.hidden=!openChats.has(r.code);const lst=el("div","chat");lst.id="chl_"+r.code;const rw=el("div","trow"),ci=el("input");ci.type="text";ci.maxLength=500;ci.placeholder="Reply to "+r.name;
+  rw.append(ci,bt("Send","y",()=>{const t=ci.value.trim().slice(0,500);if(!t)return;DB.collection("messages/"+r.code+"/items").add({from:"o",text:t,ts:Date.now()}).then(()=>{ci.value=""}).catch(()=>{$("#amsg2").textContent="Couldn’t send."})}));
+  cw.append(lst,rw);c.append(act,cw);L.append(c);if(!cw.hidden)chatPaint(r.code)})}
 document.addEventListener("focusout",()=>{if(aOK)setTimeout(adminRender,50)});
+/* messaging: customer chat on the Tiers page, owner replies from the admin panel */
+const norm=s=>s.toLowerCase().replace(/[0134577@$!]/g,c=>({0:"o",1:"i",3:"e",4:"a",5:"s",7:"t","@":"a","$":"s","!":"i"}[c]||c)).replace(/[^a-z]/g,"");
+const hasBad=s=>BAD.some(w=>norm(s).includes(w));
+function paintMsgs(box,msgs,me){box.textContent="";if(!msgs.length){box.append(el("p","note","No messages yet."));return}
+ msgs.forEach(m=>{const b=el("div","bub "+(m.from===me?"me":"them"));b.append(el("small",null,(m.from==="o"?"Resolve":"Customer")+" · "+new Date(m.ts).toLocaleString()),document.createTextNode(String(m.text).slice(0,500)));box.append(b)});box.scrollTop=box.scrollHeight}
+let thrCode=null,thrSub=null,lastSend=0;
+function openThread(code){if(!DB||!code)return;thrCode=code;$("#thr").hidden=false;$("#thc").textContent="Chatting about request "+fmtCode(code);
+ try{typeof thrSub==="function"&&thrSub()}catch(_){}
+ thrSub=DB.collection("messages/"+code+"/items").orderBy("ts","asc").limit(200).onSnapshot(s=>{paintMsgs($("#tmsgs"),s.docs.map(d=>d.data()).filter(x=>x&&x.text),"c")},()=>{$("#tmm").textContent="Couldn’t load messages."})}
+$("#tsend").onclick=async()=>{const t=$("#tm").value.trim(),m=$("#tmm");if(!thrCode){m.textContent="Check a request first.";return}if(!t)return;
+ if(hasBad(t)){m.textContent="Please keep messages polite.";return}if(Date.now()-lastSend<2500){m.textContent="Please wait a moment between messages.";return}
+ lastSend=Date.now();try{await DB.collection("messages/"+thrCode+"/items").add({from:"c",text:t.slice(0,500),ts:Date.now()});$("#tm").value="";m.textContent=""}catch(e){m.textContent="Couldn’t send your message."}};
+$("#tm").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#tsend").click()}};
+const chatMsgs={},openChats=new Set(),chatSubs={};let rtm,dons=[];
+const schedRender=()=>{clearTimeout(rtm);rtm=setTimeout(adminRender,150)};
+function chatSub(code){if(!DB||chatSubs[code])return;chatSubs[code]=1;DB.collection("messages/"+code+"/items").orderBy("ts","asc").limit(200).onSnapshot(s=>{chatMsgs[code]=s.docs.map(d=>d.data()).filter(x=>x&&x.text);chatPaint(code);schedRender()},()=>{})}
+function chatPaint(code){const l=document.getElementById("chl_"+code);if(l)paintMsgs(l,chatMsgs[code]||[],"o")}
+function donRender(){if(!aOK)return;const ul=$("#adl");ul.textContent="";let tot=0;
+ dons.forEach(d=>{tot+=d.amt;const li=document.createElement("li");li.append(el("span",null,safe(d.name)+" · "+new Date(d.ts).toLocaleString()),el("strong",null,"$"+d.amt));ul.append(li)});
+ if(!dons.length)ul.append(el("li",null,"No donations yet."));$("#adn").textContent=dons.length+" donation"+(dons.length===1?"":"s");$("#adt").textContent="$"+Math.round(tot*100)/100}
 CF.admin=CF.why;
 
 /* skills lab */
